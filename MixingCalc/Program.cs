@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using MixingCalc.Data;
+
 namespace MixingCalc
 {
     public class Program
@@ -8,6 +11,9 @@ namespace MixingCalc
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<MixingCalcDbContext>(options =>
+            options.UseInMemoryDatabase("MixingCalcDb")
+            );
 
             var app = builder.Build();
 

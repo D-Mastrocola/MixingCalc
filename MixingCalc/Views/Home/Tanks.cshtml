@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Tanks";
+}
+@model List<Tank>
+
+<div class="text-center">
+    <h1 class="display-4">Tanks</h1>
+    <br />
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Id
+                </th>
+                <th>
+                    Name
+                </th>
+                <th>
+                    Product
+                </th>
+                <th>
+                    BF
+                </th>
+                <th>
+                    TS
+                </th>
+                <th>
+                    Action
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                foreach(var tank in Model)
+                {
+                    <tr>
+                        <td>@tank.Id</td>
+                        <td>@tank.Name</td>
+                        <td>@tank.Product</td>
+                        <td>@tank.BF</td>
+                        <td>@tank.TS</td>
+                        <td>
+                            <a asp-action="CreateEditTanks" asp-route-id="@tank.Id">Edit</a>
+                            <a asp-action="DeleteTank" asp-route-id="@tank.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+    <a asp-controller="Home" asp-action="CreateEditTanks" class="btn btn-secondary btn-">Create/Edit Tanks</a>
+</div>
